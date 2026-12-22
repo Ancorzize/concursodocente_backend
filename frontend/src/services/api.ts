@@ -4,9 +4,13 @@ const apiBaseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:8000/api')
   ?.trim()
   .replace(/\/+$/, '')
 
-const getBackendOrigin = (url?: string): string | undefined => {
+const getBackendOrigin = (url?: string): string => {
   if (!url) {
-    return undefined
+    return ''
+  }
+
+  if (url.startsWith('/')) {
+    return typeof window !== 'undefined' ? window.location.origin : ''
   }
 
   try {
